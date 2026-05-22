@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    font-size: 16px;
+    /* Use dynamic viewport height so mobile browser chrome doesn't cut content */
+    --vh: 1dvh;
+  }
+
+  body {
+    background-color: #0f0f13;
+    color: #f1f5f9;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    /* Prevent rubber-band overscroll on iOS */
+    overscroll-behavior: none;
+  }
+
+  /* Remove 300ms tap delay on mobile */
+  button, a, [role="button"] {
+    touch-action: manipulation;
+  }
+
+  /* Scrollbars */
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #3a3a48; border-radius: 4px; }
+
+  /* Safe area padding utilities */
+  .safe-top    { padding-top:    env(safe-area-inset-top); }
+  .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+  .safe-left   { padding-left:   env(safe-area-inset-left); }
+  .safe-right  { padding-right:  env(safe-area-inset-right); }
+}
+
+@layer components {
+  .subtitle-word {
+    @apply cursor-pointer rounded px-0.5 transition-colors duration-150;
+  }
+  .subtitle-word:hover {
+    @apply bg-brand-500/20 text-brand-400 underline decoration-dotted;
+  }
+
+  .btn-primary {
+    @apply bg-brand-500 hover:bg-brand-600 active:scale-95 text-white font-semibold
+           px-4 py-2 rounded-lg transition-all duration-150
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-ghost {
+    @apply text-slate-400 hover:text-white hover:bg-surface-700 active:bg-surface-600
+           px-3 py-2 rounded-lg transition-colors duration-150;
+  }
+  .card {
+    @apply bg-surface-800 rounded-xl border border-surface-600;
+  }
+  .input {
+    @apply bg-surface-700 border border-surface-500 rounded-lg px-3 py-2 text-white
+           placeholder-slate-500 focus:outline-none focus:border-brand-500
+           focus:ring-1 focus:ring-brand-500 transition-colors;
+  }
+
+  /* Full-screen page height that accounts for mobile browser chrome */
+  .page-h {
+    height: calc(100dvh - 56px);
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
